@@ -1,9 +1,12 @@
 # Solis Monitor
 
+> [!WARNING]
+> This app is entirely AI generated and was conceived as a learning exercise. Use at your own risk!
+
 A small native iPhone app (SwiftUI, iOS 17+, no third-party dependencies) that shows live data from a
 Solis S6 hybrid inverter (SOL-S6-EH1P10K-L-PLUS-UK) over Modbus TCP. The layout follows Richard Russell's
 inverter monitor: the same 640 × 512 screen at the same proportions, scaled to the phone's width and
-placed near the top rather than stretched to fill the display.
+placed near the top rather than stretched to fill the display. I had recently swapped from GivEnergy to Solis and really missed the simplicity of the app.
 
 <p>
   <img src="docs/screenshot-flow.png" width="260" alt="Power-flow screen">

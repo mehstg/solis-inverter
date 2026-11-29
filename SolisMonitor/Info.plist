@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Solis</string>
+	<string>Inverter</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Solis Monitor reads live power data from your inverter's Modbus TCP datalogger or gateway on your home network. It only reads; it never changes inverter settings.</string>
+	<string>Inverter reads live power data from your inverter's Modbus TCP datalogger or gateway on your home network. It only reads; it never changes inverter settings.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

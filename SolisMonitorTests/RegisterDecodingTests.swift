@@ -130,6 +130,10 @@ struct ScaledValueTests {
         #expect(snapshot([33095: [0x1015]]).statusIsFault)
         #expect(snapshot([33095: [0x7777]]).statusText == "Code 0x7777")
         #expect(!snapshot([33095: [0x0003]]).statusIsFault)
+        // Seen for ~15 s between No grid and Generating when the grid comes back.
+        #expect(snapshot([33095: [0x0005]]).statusText == "Bypass inverter sync")
+        #expect(!snapshot([33095: [0x0005]]).statusIsFault)
+        #expect(snapshot([33095: [0x2011]]).statusIsFault)
     }
 
     @Test func flippingSignInTableFlipsValue() {

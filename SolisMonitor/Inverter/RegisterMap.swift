@@ -184,11 +184,18 @@ enum RegisterMap {
 
     // MARK: Inverter status (register 33095, map Appendix II)
 
+    /// Appendix II, plus codes that only the solax_modbus `solis_fb00` plugin lists
+    /// (0x0004–0x000F, 0x1028/29, 0x1058, 0x2010–0x2021, 0xF010/11).
+    /// Seen live on 2026-11-23: No grid → Bypass inverter sync (~15 s) → Generating as the grid returned.
     static let statusNames: [Int: String] = [
         0x0000: "Waiting",
         0x0001: "Open loop",
         0x0002: "Soft start",
         0x0003: "Generating",
+        0x0004: "Bypass inverter running",
+        0x0005: "Bypass inverter sync",
+        0x0006: "Bypass grid running",
+        0x000F: "Normal running",
         0x1004: "Off-grid",
         0x1010: "Grid overvoltage",
         0x1011: "Grid undervoltage",
@@ -208,6 +215,8 @@ enum RegisterMap {
         0x1025: "DC A overcurrent",
         0x1026: "DC B overcurrent",
         0x1027: "DC input interference",
+        0x1028: "DC reversed",
+        0x1029: "PV midpoint grounding",
         0x1030: "Grid interference",
         0x1031: "DSP init fault",
         0x1032: "Over temperature",
@@ -236,13 +245,28 @@ enum RegisterMap {
         0x1055: "No battery",
         0x1056: "Backup overvoltage",
         0x1057: "Backup overload",
+        0x1058: "DSP self-check fault",
+        0x2010: "Fail safe",
+        0x2011: "Meter comms fail",
+        0x2012: "Battery comms fail",
+        0x2014: "DSP comms fail",
+        0x2015: "BMS alarm",
+        0x2016: "Battery type fail",
+        0x2017: "BMS alarm 2",
+        0x2018: "DRM connect fail",
+        0x2019: "Meter select fail",
+        0x2020: "Lead-acid battery hot",
+        0x2021: "Lead-acid battery cold",
+        0xF010: "Grid surge",
+        0xF011: "Fan fault",
     ]
 
     static func statusText(code: Int) -> String {
         statusNames[code] ?? String(format: "Code 0x%04X", code)
     }
 
-    /// Codes 0x1010 and above are faults or protections.
+    /// Codes 0x1010 and above are faults, protections or alarms. The bypass states
+    /// (0x0004–0x0006) are normal transitions on and off the grid, so they stay white.
     static func statusIsFault(code: Int) -> Bool {
         code >= 0x1010
     }
